@@ -23,8 +23,9 @@
       src CDATA #IMPLIED
       id CDATA #IMPLIED
 >
-<!--ELEMENT lg (l+, l_ref*, algu?) -->
-<!ELEMENT lg (l+, algu?) >
+
+
+<!ELEMENT lg (l) >
 <!ELEMENT l (#PCDATA) >
 <!ATTLIST l
       pos ( A | Adv | CC | CS | Pcle | Po | Pron |
@@ -34,35 +35,21 @@
       type ( Prop ) #IMPLIED
       r1_par CDATA #IMPLIED
       r2_par CDATA #IMPLIED
+      t_type ( Phrase ) #IMPLIED  > <!-- fix -->
+      comma CDATA #IMPLIED 
+      syn CDATA #IMPLIED 
+      sem_type ( Plc ) #IMPLIED 
+      re CDATA #IMPLIED 
+      tt CDATA #IMPLIED 
 >
-<!ATTLIST l t_type ( Phrase ) #IMPLIED  > <!-- fix -->
-<!ATTLIST l comma CDATA #IMPLIED >
-<!ATTLIST l syn CDATA #IMPLIED >
-<!ATTLIST l sem_type ( Plc ) #IMPLIED >
-<!ATTLIST l re CDATA #IMPLIED >
-<!ATTLIST l tt CDATA #IMPLIED >
 
-
-<!-- algu = lemma IDs in the algu database -->
-<!ELEMENT algu EMPTY >
-<!ATTLIST algu lekseemi_id CDATA #REQUIRED >
-<!ATTLIST algu sanue_id CDATA #REQUIRED >
-
-
-
-<!ELEMENT mg (semantics?, l_ref?, dg?, tg+, xg* ) >
+<!ELEMENT mg (semantics?, tg+, xg* ) >
 <!ATTLIST mg
       xml:lang ( smn ) #IMPLIED
       rest CDATA #IMPLIED
+      mg id CDATA #IMPLIED 
+      mg src CDATA #IMPLIED
 >
-<!ATTLIST mg id CDATA #IMPLIED >
-<!ATTLIST mg src CDATA #IMPLIED >
-
-
-<!-- definition  -->
-<!ELEMENT dg ( re?, d, dt? ) >
-<!ELEMENT d (#PCDATA) >
-<!ELEMENT dt (#PCDATA) >
 
 
 <!-- Idiom phrases, faste uttrykk -->
@@ -72,11 +59,10 @@
 <!ELEMENT it (#PCDATA) >
 
 
-<!--<!ELEMENT tg (semantics?,  ( ((re?, t+, stem*, l_ref?) ))+, xg*, syng?) > -->
-<!ELEMENT tg (( ((re?, t+, l_ref?) ))+, xg*) >
+<!-- translation group -->
+<!ELEMENT tg ((re?, t+)+ xg*) >
 <!ATTLIST tg
-       xml:lang ( smn ) #FIXED "smn"
-      check CDATA #IMPLIED
+      xml:lang ( smn ) #FIXED "smn"
       tw_id CDATA #IMPLIED
       >
 
@@ -91,8 +77,10 @@
             N  | Num | Pcle | Pr | Pron | Po | 
             V | X ) #IMPLIED >
 <!ATTLIST t type ( expl
-                  | grammarexpl |Prop | Indef | G3 | NomAg | Coll | Recipr | Pers
-                  | grammar | Refl | Dem | Poss | Logo | Rel | Interr | TV | IV ) #IMPLIED >
+            | grammarexpl |Prop | Indef | G3 | NomAg
+            | Coll | Recipr | Pers
+            | grammar | Refl | Dem | Poss | Logo
+	    | Rel | Interr | TV | IV ) #IMPLIED >
 <!ATTLIST t src CDATA #IMPLIED >
 <!ATTLIST t l_par CDATA #IMPLIED >
 <!ATTLIST t wf CDATA #IMPLIED >

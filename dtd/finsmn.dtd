@@ -1,108 +1,137 @@
-<!ELEMENT r (lics?, e+, xhtml:script?) >
-<!ATTLIST r xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
-    xml:lang ( fin ) #IMPLIED
->
+<!-- Dictionary root -->
+<!ELEMENT r (lics?, e+, xhtml:script?)>
 <!ATTLIST r
-      id ( finsmn ) #IMPLIED >
-
+    xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
+    xml:lang (fin) #IMPLIED
+    id (finsmn) #IMPLIED
+>
 
 <!-- the header -->
-<!ELEMENT lics (lic, ref*, sourcenote*) >
-<!ATTLIST lics xml:space (default|preserve) 'preserve'
+<!-- Header with license, references, and source notes -->
+<!ELEMENT lics (lic, ref*, sourcenote*)>
+<!ATTLIST lics
+    xml:space (default | preserve) 'preserve'
     xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
 >
+
+<!-- License text -->
 <!ELEMENT lic (#PCDATA|a)*>
-<!ATTLIST lic xml:lang ( en | nno ) #IMPLIED >
-<!ELEMENT ref (#PCDATA|a)*>
-<!ELEMENT sourcenote (#PCDATA|a)*>
+<!ATTLIST lic
+    xml:lang (en | nno) #IMPLIED
+>
+
+<!-- Link text -->
 <!ELEMENT a (#PCDATA)>
 
+<!-- Reference in the header -->
+<!ELEMENT ref (#PCDATA|a)*>
 
-<!ELEMENT e (lg, mg+, ig* ) >
+<!-- Note about a dictionary source -->
+<!ELEMENT sourcenote (#PCDATA|a)*>
+
+<!-- Dictionary entry -->
+<!ELEMENT e (lg, mg+, ig*)>
 <!ATTLIST e
-      src CDATA #IMPLIED
-      id CDATA #IMPLIED
+    src CDATA #IMPLIED
+    id CDATA #IMPLIED
 >
 
+<!-- Lemma group -->
+<!ELEMENT lg (l)>
 
-<!ELEMENT lg (l) >
-<!ELEMENT l (#PCDATA) >
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
 <!ATTLIST l
-      pos ( A | Adv | CC | CS | Pcle | Po | Pron |
-            Interj | N | Num | Phrase | V  ) #REQUIRED
-      attr CDATA #IMPLIED
-      sci  CDATA #IMPLIED
-      type ( Prop ) #IMPLIED
-      r1_par CDATA #IMPLIED
-      r2_par CDATA #IMPLIED
-      t_type ( Phrase ) #IMPLIED  > <!-- fix -->
-      comma CDATA #IMPLIED 
-      syn CDATA #IMPLIED 
-      sem_type ( Plc ) #IMPLIED 
-      re CDATA #IMPLIED 
-      tt CDATA #IMPLIED 
+    pos (A | Adv | CC | CS | Pcle | Po | Pron | Interj | N | Num | Phrase | V) #REQUIRED
+    attr CDATA #IMPLIED
+    sci CDATA #IMPLIED
+    type (Prop) #IMPLIED
+    r1_par CDATA #IMPLIED
+    r2_par CDATA #IMPLIED
+    t_type (Phrase) #IMPLIED
+    comma CDATA #IMPLIED
+    syn CDATA #IMPLIED
+    sem_type (Plc) #IMPLIED
+    re CDATA #IMPLIED
+    tt CDATA #IMPLIED
 >
 
-<!ELEMENT mg (semantics?, tg+, xg* ) >
+<!-- Meaning group -->
+<!ELEMENT mg (semantics?, tg+, xg*)>
 <!ATTLIST mg
-      xml:lang ( smn ) #IMPLIED
-      rest CDATA #IMPLIED
-      mg id CDATA #IMPLIED 
-      mg src CDATA #IMPLIED
+    xml:lang (smn) #IMPLIED
+    rest CDATA #IMPLIED
+    id CDATA #IMPLIED
+    src CDATA #IMPLIED
 >
-
-
-<!-- Idiom phrases, faste uttrykk -->
-<!ELEMENT ig ( i+, id?, it+)+ >
-<!ELEMENT i (#PCDATA) >
-<!ELEMENT id (#PCDATA) >
-<!ELEMENT it (#PCDATA) >
-
 
 <!-- translation group -->
-<!ELEMENT tg ((re?, t+)+ xg*) >
+<!-- Translation group -->
+<!ELEMENT tg ((re?, t+)+, xg*)>
 <!ATTLIST tg
-      xml:lang ( smn ) #FIXED "smn"
-      tw_id CDATA #IMPLIED
-      >
-
-<!ELEMENT re (#PCDATA) > <!-- Domain restriction: bot, phys, ... -->
-<!ATTLIST re
-    xml:lang ( fin | lat) #IMPLIED
+    xml:lang (smn) #FIXED "smn"
+    tw_id CDATA #IMPLIED
 >
 
-<!ELEMENT t (#PCDATA) >
-<!ATTLIST t t_type ( Pers | expl | Phrase ) #IMPLIED  >
-<!ATTLIST t pos ( A | Adv | CC | CS | Interj | 
-            N  | Num | Pcle | Pr | Pron | Po | 
-            V | X ) #IMPLIED >
-<!ATTLIST t type ( expl
-            | grammarexpl |Prop | Indef | G3 | NomAg
-            | Coll | Recipr | Pers
-            | grammar | Refl | Dem | Poss | Logo
-	    | Rel | Interr | TV | IV ) #IMPLIED >
-<!ATTLIST t src CDATA #IMPLIED >
-<!ATTLIST t l_par CDATA #IMPLIED >
-<!ATTLIST t wf CDATA #IMPLIED >
-<!ATTLIST t t_tld CDATA #IMPLIED >
-<!ATTLIST t syn_dash CDATA #IMPLIED >
-<!ATTLIST t attr CDATA #IMPLIED >
-<!ATTLIST t r_par CDATA #IMPLIED >
-<!ATTLIST t mwe CDATA #IMPLIED >
-<!ATTLIST t syn CDATA #IMPLIED >
-<!ATTLIST t hid CDATA #IMPLIED >
-<!ATTLIST t xxx CDATA #IMPLIED >
+<!-- Domain restriction: bot, phys, ... -->
+<!-- Domain or usage restriction -->
+<!ELEMENT re (#PCDATA)>
+<!ATTLIST re
+    xml:lang (fin | lat) #IMPLIED
+>
 
+<!-- Translation -->
+<!ELEMENT t (#PCDATA)>
+<!ATTLIST t
+    t_type (Pers | expl | Phrase) #IMPLIED
+    pos (A | Adv | CC | CS | Interj | N | Num | Pcle | Pr | Pron | Po | V | X) #IMPLIED
+    type (expl | grammarexpl | Prop | Indef | G3 | NomAg | Coll | Recipr | Pers |
+          grammar | Refl | Dem | Poss | Logo | Rel | Interr | TV | IV) #IMPLIED
+    src CDATA #IMPLIED
+    l_par CDATA #IMPLIED
+    wf CDATA #IMPLIED
+    t_tld CDATA #IMPLIED
+    syn_dash CDATA #IMPLIED
+    attr CDATA #IMPLIED
+    r_par CDATA #IMPLIED
+    mwe CDATA #IMPLIED
+    syn CDATA #IMPLIED
+    hid CDATA #IMPLIED
+    xxx CDATA #IMPLIED
+>
 
+<!-- Example group -->
 <!ELEMENT xg ((x, xt+)+)>
+
+<!-- Example in the source language -->
 <!ELEMENT x (#PCDATA)>
-<!ATTLIST x src CDATA #IMPLIED >
+<!ATTLIST x
+    src CDATA #IMPLIED
+>
+
+<!-- Example translation -->
 <!ELEMENT xt (#PCDATA)>
-<!ATTLIST xt src CDATA #IMPLIED >
+<!ATTLIST xt
+    src CDATA #IMPLIED
+>
 
-<!ELEMENT xhtml:script EMPTY >
-<!ATTLIST xhtml:script type CDATA #FIXED "text/javascript" >
-<!ATTLIST xhtml:script src  CDATA #IMPLIED >
-<!ATTLIST xhtml:script xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml" >
+<!-- Idiom phrases, faste uttrykk -->
+<!-- Idiom group -->
+<!ELEMENT ig (i+, id?, it+)+>
 
+<!-- Idiom text; also allowed in some header references -->
+<!ELEMENT i (#PCDATA)>
 
+<!-- Idiom definition -->
+<!ELEMENT id (#PCDATA)>
+
+<!-- Idiom translation -->
+<!ELEMENT it (#PCDATA)>
+
+<!-- XHTML script for displaying the dictionary -->
+<!ELEMENT xhtml:script EMPTY>
+<!ATTLIST xhtml:script
+    type CDATA #FIXED "text/javascript"
+    src CDATA #IMPLIED
+    xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
+>
